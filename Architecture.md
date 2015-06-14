@@ -98,4 +98,4 @@ continue. The other Slaves will wait until a timeout value X is reached before d
 In the case where no Slave took the TT, the Master will wait until a timeout value Y is reached (Y being defined by the User).
 
 In the case where no Slave took the TT after Z attempts (Z defined by the User), the Master reports the error
-to the user and drop the TT.
+to the user and drops the TT.
