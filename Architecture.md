@@ -12,11 +12,11 @@ The client connect to the Master via a Web interface, adds their targets and run
     +---------+ +---------+ +---------+ +---------+
     | Slave 1 | | Slave 2 | | Slave 2 | | Slave N |
     +---------+ +---------+ +---------+ +---------+
-        ^           ^           ^           ^
+        |           |           |           |
         |           |           |           |
         +-----------+-----------+-----------+
                           |
-                          ^
+                          v
                       +--------+
                       | Master |
                       +--------+
@@ -36,7 +36,8 @@ The User is the one using OWTF Reboot.
 ### Task Todo
 
 A Task Todo (TT) consists of an action that was requested by a User.
-A TT is sent by the Master to its Slaves.
+A TT is saved into a Queue by the Master.
+The Slaves retrieve the TTs from the Queue.
 
 In details, a TT is a string composed of the following elements:
 
@@ -52,7 +53,8 @@ In details, a TT is a string composed of the following elements:
 ### Task Done
 
 A Task Done (TD) consists of the result of an action that was requested by a User.
-A TD is sent by a Slave to its Master.
+A TD is saved into a Queue by the Slave.
+A TD is retrieved from the Queue by the Master.
 
 In details, a TD is a string composed of the following elements:
 
@@ -66,11 +68,11 @@ In details, a TD is a string composed of the following elements:
 
 ### Master
 
-The Master is the piece of software that sends the Task Todo and receives the Task Done.
+The Master is the piece of software that fills the TT Queue and empties the TD Queue.
 
 ### Slave
 
-The Slave is the piece of software that receives the Task Todo and send the Task Done.
+The Slave is the piece of software that empties the TT Queue and fills the TD Queue.
 
 # Protocol
 
@@ -78,21 +80,22 @@ The Slave is the piece of software that receives the Task Todo and send the Task
 
 The expect exchanges between the Master and the Slaves is described below:
 
-1. The Master create a job request that is sent to every Slaves
-2. The first Slave that accepts the job acknowledge the Master
-3. The Master acknowledges the Slave who took the job
-4. When the job is done, the Slave who took the job sends the results to the Master
-5. The Master merge the results in its database
+1. The Master create a Task Todo.
+2. The Master saves the TT into the TT Queue.
+3. The first Slave that accepts the TT acknowledge the Master.
+4. The Master acknowledges the Slave who took the TT.
+5. When the TT is done, the Slave who took it saves the results into the Task Done Queue.
+6. The Master retrieves the TD from the TD Queue.
+5. The Master merges the results in its database
 
-## Two Slaves or more took the job
+## Two Slaves or more took the TT
 
-In the case where two or more Slaves took the job, only the Slave that has been acknowledge by the Master will
-continue. The other Slaves will wait until a timeout value is reached before dropping the task.
+In the case where two or more Slaves took the TT, only the Slave that has been acknowledge by the Master will
+continue. The other Slaves will wait until a timeout value X is reached before dropping the TT (X being defined by the User).
 
-## No Slave took the job
+## No Slave took the TT
 
-In the case where no Slave took the job, the Master will wait until a timeout value is reached before sending the job
-another time.
+In the case where no Slave took the TT, the Master will wait until a timeout value Y is reached (Y being defined by the User).
 
-In the case where no Slave took the job after X attempts (X defined in the configuration), the Master reports the error
-to the user and drop the job.
+In the case where no Slave took the TT after Z attempts (Z defined by the User), the Master reports the error
+to the user and drop the TT.
