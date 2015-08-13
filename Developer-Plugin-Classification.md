@@ -12,7 +12,7 @@ Reboot uses a class-based hierarchy for defining a plugin.
                           |
        +------------------+-------------------+
        |                  |                   |
-+--------------+ +-------------------+ +---------------+ +------------+
++------+-------+ +--------+----------+ +------+--------+ +------------+
 |              | |                   | |               | |            |
 | ActivePlugin | | SemiPassivePlugin | | PassivePlugin | | GrepPlugin |
 |              | |                   | |               | |            |
