@@ -1,4 +1,4 @@
-There a 5 (five) types of plugins:
+There are 5 (five) types of plugins:
 + Active
 + Semi-Passive
 + Passive
