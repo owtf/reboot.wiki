@@ -74,7 +74,7 @@ The base class consisting of methods like resource list etc..
 
 ## Dynamic Plugin
 
-The base class consisting of methods like resource list etc..
+The base class for plugins involving sending any requests to the target
 
 ### Methods
 
