@@ -39,11 +39,11 @@ The hierarchy in a list form will look like this
         + **Active/Semi Passive/Passive Plugin**
     + **Grep Plugin**
 
-# BasePlugin
+# Base Plugin
 
 This is the base class that has methods which are common to all the plugins
 
-## Methods
+### Methods
 
 + ``multiple_replace(self, text, replacement_dict)``
     + ``text`` (string) text to be modified
@@ -57,3 +57,34 @@ This is the base class that has methods which are common to all the plugins
     + ``ext`` (string) extension of the file (Useful in context specific escaping
     + return (string) escaped text
 + ... some more such methods
+
+## External Plugin
+
+The base class consisting of methods like resource list etc..
+
+## Methods
+
++ ``link_list(self, list_name, links)``
+    + ``list_name`` (string) name of the list of links
+    + ``links`` (list) list of links
+    + return (dict)
++ ..more to be added
+
+## Grep Plugin
+
+The class for all the grep plugins
+
+### Methods
+
++ ``header_matches_for_regex_name(self, regex_name)``
+    + ``regex_name`` (string) regex name (Like HEADERS_FOR_XSS_PROTECTION)
+    + return (dict) which will be used in reporter for rendering
++ ``header_matches_for_regex_names(self, regex_name_list)``
+    + ``regex_name_list`` (string) list of regex names
+    + return (dict) which will be used in reporter for rendering
++ ``body_matches_for_regex_name(self, regex_name)``
+    + ``regex_name`` (string) regex name (Like RESPONSE_REGEXP_FOR_HTML_COMMENTS)
+    + return (dict) which will be used in reporter for rendering
++ ``body_matches_for_regex_names(self, regex_name_list)``
+    + ``regex_name_list`` (string) list of regex names
+    + return (dict) which will be used in reporter for rendering
