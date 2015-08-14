@@ -49,10 +49,28 @@ The final html of this output is a combination of a command box and vulnerabilit
 +--------------+ +-------------------+ +---------------+ +------------+
 ```
 
-# ExternalPlugin
+The hierarchy in a list form will look like this
+
++ **Base Plugin**
+    + **External Plugin**
+        + **Active/Semi Passive/Passive Plugin**
+    + **Grep Plugin**
+
+# BasePlugin
+
+This is the base class that has methods which are common to all the plugins
 
 ## Methods
 
-+ ``execute(self, command)``
-    + ``command`` (string) command to be executed.
-    + return (string) result of the command (stdout & stderr)
++ ``multiple_replace(self, text, replacement_dict)``
+    + ``text`` (string) text to be modified
+    + ``replacement_dict`` (dict) key-value pairs of substrings to be replaced 
+    + return (string) modified text with all the replacements applied
++ ``initialize_plugin_output_dir(self, plugin_info)``
+    + ``plugin_info`` (dict) attributes of a plugin
+    + return (string) folder path that is created
++ ``escape_text(self, text, ext=None)``
+    + ``text`` (string) text to be escaped
+    + ``ext`` (string) extension of the file (Useful in context specific escaping
+    + return (string) escaped text
++ ... some more such methods
