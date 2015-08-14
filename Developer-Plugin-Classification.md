@@ -32,23 +32,6 @@ The final html of this output is a combination of a command box and vulnerabilit
 
 # Hierarchy
 
-```
-                  +----------------+
-                  |                |
-                  | ExternalPlugin |
-                  |                |
-                  +----------------+
-                          ^
-                          |
-       +------------------+-------------------+
-       |                  |                   |
-+------+-------+ +--------+----------+ +------+--------+ +------------+
-|              | |                   | |               | |            |
-| ActivePlugin | | SemiPassivePlugin | | PassivePlugin | | GrepPlugin |
-|              | |                   | |               | |            |
-+--------------+ +-------------------+ +---------------+ +------------+
-```
-
 The hierarchy in a list form will look like this
 
 + **Base Plugin**
