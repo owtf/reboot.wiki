@@ -56,6 +56,8 @@ This is the base class that has methods which are common to all the plugins
     + ``text`` (string) text to be escaped
     + ``ext`` (string) extension of the file (Useful in context specific escaping
     + return (string) escaped text
++ ``execute(self)``
+    + return (list) list of dicts
 + ... some more such methods
 
 ## External Plugin
