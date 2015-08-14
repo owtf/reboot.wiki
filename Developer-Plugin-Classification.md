@@ -93,15 +93,9 @@ The class for all the grep plugins
 
 ### Methods
 
-+ ``header_matches_for_regex_name(self, regex_name)``
-    + ``regex_name`` (string) regex name (Like HEADERS_FOR_XSS_PROTECTION)
++ ``header_matches(self, regex_names)``
+    + ``regex_names`` (string|list) regex name(s) (Like HEADERS_FOR_XSS_PROTECTION)
     + return (dict) which will be used in reporter for rendering
-+ ``header_matches_for_regex_names(self, regex_name_list)``
-    + ``regex_name_list`` (string) list of regex names
-    + return (dict) which will be used in reporter for rendering
-+ ``body_matches_for_regex_name(self, regex_name)``
-    + ``regex_name`` (string) regex name (Like RESPONSE_REGEXP_FOR_HTML_COMMENTS)
-    + return (dict) which will be used in reporter for rendering
-+ ``body_matches_for_regex_names(self, regex_name_list)``
-    + ``regex_name_list`` (string) list of regex names
++ ``body_matches(self, regex_names)``
+    + ``regex_names`` (string|list) regex names (Like RESPONSE_REGEXP_FOR_HTML_COMMENTS)
     + return (dict) which will be used in reporter for rendering
