@@ -35,8 +35,8 @@ The final html of this output is a combination of a command box and vulnerabilit
 The hierarchy in a list form will look like this
 
 + **Base Plugin**
-    + **External Plugin**
-        + **Active/Semi Passive/Passive Plugin**
+    + **Static Plugin**
+        + **Dynamic Plugin**
     + **Grep Plugin**
 
 # Base Plugin
@@ -60,15 +60,26 @@ This is the base class that has methods which are common to all the plugins
     + return (list) list of dicts
 + ... some more such methods
 
-## External Plugin
+## Static Plugin
 
 The base class consisting of methods like resource list etc..
 
-## Methods
+### Methods
 
 + ``link_list(self, list_name, links)``
     + ``list_name`` (string) name of the list of links
     + ``links`` (list) list of links
+    + return (dict)
++ ..more to be added
+
+## Dynamic Plugin
+
+The base class consisting of methods like resource list etc..
+
+### Methods
+
++ ``run_command(self, command)``
+    + ``command`` (string) command that has to be run
     + return (dict)
 + ..more to be added
 
