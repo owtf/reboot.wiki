@@ -56,8 +56,12 @@ This is the base class that has methods which are common to all the plugins
     + ``text`` (string) text to be escaped
     + ``ext`` (string) extension of the file (Useful in context specific escaping
     + return (string) escaped text
++ ``setup(self)``
+    + Method that has to be overwritten by plugin authors to involve any setup
 + ``execute(self)``
     + return (list) list of dicts
++ ``teardown(self)``
+    + Method that has to be overwritten by plugin authors for cleaning up anything they created
 + ... some more such methods
 
 ## Static Plugin
