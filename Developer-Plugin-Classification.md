@@ -49,18 +49,18 @@ This is the base class that has methods which are common to all the plugins
     + ``text`` (string) text to be modified
     + ``replacement_dict`` (dict) key-value pairs of substrings to be replaced 
     + return (string) modified text with all the replacements applied
-+ ``initialize_plugin_output_dir(self, plugin_info)``
++ ``initialize_dir(self, plugin_info)``
     + ``plugin_info`` (dict) attributes of a plugin
     + return (string) folder path that is created
-+ ``escape_text(self, text, ext=None)``
++ ``escape(self, text, ext=None)``
     + ``text`` (string) text to be escaped
-    + ``ext`` (string) extension of the file (Useful in context specific escaping
+    + ``ext`` (string) extension of the file (useful in context specific escaping)
     + return (string) escaped text
 + ``setup(self)``
     + Method that has to be overwritten by plugin authors to involve any setup
 + ``execute(self)``
     + return (list) list of dicts
-+ ``teardown(self)``
++ ``tear_down(self)``
     + Method that has to be overwritten by plugin authors for cleaning up anything they created
 + ... some more such methods
 
