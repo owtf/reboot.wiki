@@ -1,4 +1,4 @@
-#### Introduction
+### Introduction
 
 In the distributed architecture, each Manager/Grunt machine has a proxy. This proxy exposes the following functionalities on the same machine.
 
@@ -7,12 +7,15 @@ In the distributed architecture, each Manager/Grunt machine has a proxy. This pr
 We will see how these are implemented.
 
 
-##### HTTP Interception
+#### HTTP Interception
 
 This will be implemented using our current File System cache. Please bear in mind that we have multi instance proxy, so we will have multiple processes which will have few shared variables. The shared variables for this interception scope are
 
 + `request_intercept_mode` : ``boolean``
 + `response_intercept_mode` : ``boolean``
+
+
+##### Proxy Flow
 
 The typical flow of a request in the proxy will be as follows 
 
@@ -29,6 +32,8 @@ The typical flow of a request in the proxy will be as follows
 + ``proceed_with_response`` writes back the response to the connection.
 
 By using the file ioloop handlers, we are not blocking any tornado process when multiple requests arrive in intercept mode.
+
+##### UI Flow
 
 The typical flow of the intercept UI will be as follows when user accesses intercept UI and enables intercept.
 
