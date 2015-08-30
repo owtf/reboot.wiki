@@ -2,8 +2,7 @@
 
 In the distributed architecture, each Manager/Grunt machine has a proxy. This proxy exposes the following functionalities on the same machine.
 
-+ HTTP Transforms
-+ HTTP Traffic Interception Capability
++ HTTP Interception
 
 We will see how these are implemented.
 
@@ -17,8 +16,8 @@ This will be implemented using our current File System cache. Please bear in min
 + `url_intercept_regex`: `regex_string`
 + `request_header_intercept_regex`: `regex_string`
 + `request_body_intercept_regex`: `regex_string`
-+ `request_header_intercept_regex`: `regex_string`
-+ `request_body_intercept_regex`: `regex_string`
++ `response_header_intercept_regex`: `regex_string`
++ `response_body_intercept_regex`: `regex_string`
 
 
 ##### Proxy Flow
