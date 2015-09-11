@@ -76,18 +76,23 @@ In details, a TD is a string composed of the following elements:
 ### Hero
 
 The Hero is the piece of software that fills the TT Queue and empties the TD Queue.
+The Hero is unique. Only one instance of Hero is allowed in OWTF Reboot. The Hero will be running on the User's machine.
 
 ### Grunt
 
 The Grunt is the piece of software that empties the TT Queue and fills the TD Queue.
+Several instances of Grunt are allowed but only once instance per machine. At least one Grunt must be present in order to use OWTF Reboot.
 
 ### Peon
 
-The Peon is the piece of software that execute a TT and generate a TD.
+The Peon is the piece of software that executes a TT and generates a TD.
+Several instances of Peon are allowed per machine. At least one Peon must be present in order to use OWTF Reboot.
 
 # Protocol in Insecure Environment
 
 This paragraph describes the protocol used by OWTF Reboot when speaking over insecure environment, such as the Internet. The protocol is used between the Hero and the Grunts to dispatch and collect the results of the plugins run against one or several targets.
+
+The protocol does not describe the security aspect of the exchanges (such as authentication, authentification and encryption). Such specifities are described in the wiki page #TODO: Create dedicated Wiki web page for the security details of the exchanges).
 
 ## Overview
 
