@@ -105,7 +105,7 @@ The protocol does not describe the security aspect of the exchanges (such as aut
 
 ## Edge cases
 
-### No Slave took the TT
+### No Grunt took the TT
 
 In the case where no Grunt took the TT, the Hero waits until a timeout value Y is reached (Y being defined by the User).
 
